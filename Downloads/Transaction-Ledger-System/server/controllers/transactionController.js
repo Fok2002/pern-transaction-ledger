@@ -1,5 +1,6 @@
 const { validationResult } = require('express-validator');
 const sequelize = require('../config/db');
+const { Op } = require('sequelize');
 const Account = require('../models/account');
 const Transaction = require('../models/transaction');
 
@@ -83,12 +84,12 @@ exports.getTransactions = async (req, res, next) => {
 
     if (type) where.type = type;
     if (accountId) {
-      where[sequelize.Sequelize.Op.or] = [{ fromAccountId: accountId }, { toAccountId: accountId }];
+      where[Op.or] = [{ fromAccountId: accountId }, { toAccountId: accountId }];
     }
     if (startDate || endDate) {
       where.createdAt = {};
-      if (startDate) where.createdAt[sequelize.Sequelize.Op.gte] = new Date(startDate);
-      if (endDate) where.createdAt[sequelize.Sequelize.Op.lte] = new Date(endDate);
+      if (startDate) where.createdAt[Op.gte] = new Date(startDate);
+      if (endDate) where.createdAt[Op.lte] = new Date(endDate);
     }
 
     const transactions = await Transaction.findAll({

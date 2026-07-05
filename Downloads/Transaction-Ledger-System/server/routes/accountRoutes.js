@@ -1,6 +1,6 @@
 const express = require('express');
 const { body, param } = require('express-validator');
-const { createAccount, getAccounts, getBalance } = require('../controllers/accountController');
+const { createAccount, getAccounts, getBalance, deleteAccount } = require('../controllers/accountController');
 const authMiddleware = require('../middleware/authMiddleware');
 
 const router = express.Router();
@@ -17,5 +17,6 @@ router.post(
 
 router.get('/', authMiddleware, getAccounts);
 router.get('/:id/balance', authMiddleware, [param('id').isInt().withMessage('Account id must be an integer')], getBalance);
+router.delete('/:id', authMiddleware, [param('id').isInt().withMessage('Account id must be an integer')], deleteAccount);
 
 module.exports = router;
